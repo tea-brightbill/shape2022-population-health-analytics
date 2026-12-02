@@ -1,0 +1,30 @@
+{
+  "dependency_scope": [
+    "Depends",
+    "Imports"
+  ],
+  "direct_packages": [
+    "survey"
+  ],
+  "fresh_r_installation_validated": false,
+  "notes": "Runtime dependency inventory from the validated R installation. Package installation and build requirements may vary across platforms.",
+  "r_version": "4.3.3",
+  "runtime_packages": {
+    "DBI": "1.2.3",
+    "Matrix": "1.6-5",
+    "Rcpp": "1.0.14",
+    "grDevices": "4.3.3",
+    "graphics": "4.3.3",
+    "grid": "4.3.3",
+    "lattice": "0.22-7",
+    "methods": "4.3.3",
+    "minqa": "1.2.8",
+    "mitools": "2.4",
+    "numDeriv": "2016.8-1.1",
+    "splines": "4.3.3",
+    "stats": "4.3.3",
+    "survey": "4.4-2",
+    "survival": "3.8-3",
+    "utils": "4.3.3"
+  }
+}

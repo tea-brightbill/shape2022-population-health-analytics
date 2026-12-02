@@ -1,0 +1,80 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Local editor and operating system artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and local environment settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Private research materials
+/data/
+/references/
+/metadata/
+/reports/
+/dashboard/
+private_qa/
+
+# Generated demonstration outputs
+/output/
+/outputs/
+/demo_output/
+/demo-output/
+/demo_outputs/
+/artifacts/
+manifest.json
+
+# Data, databases, serialized models
+*.csv
+*.parquet
+*.feather
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+*.pickle
+*.joblib
+*.rds
+*.RData
+*.Rhistory
+
+# Private Power BI files and caches
+*.pbix
+*.pbit
+*.pbip
+*.pbir
+*.tmdl
+.pbi/
+
+# Temporary files and archives
+*.tmp
+*.log
+*.zip
+*.7z
+*.tar.gz
