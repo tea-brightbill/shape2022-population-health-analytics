@@ -11,13 +11,13 @@ records and private Power BI artifacts are not required.
 - Python: 3.13.17
 - R: 4.3.3
 - Locked Python package versions: 25
-- Recorded R package versions: 16
+- Recorded R runtime and build package versions: 17
 
 Dependency specifications:
 
 - Direct Python dependencies: requirements-demo.txt
 - Python package lock: requirements-demo-lock.txt
-- R runtime inventory: requirements-demo-r.json
+- R runtime and compilation inventory: requirements-demo-r.json
 
 ## Python environment setup
 
@@ -50,6 +50,8 @@ if (-not (Test-Path -LiteralPath $Rscript)) { throw 'Rscript not found.' }
 
 Verify the installed R package versions against the recorded
 specification before claiming environment equivalence.
+
+The dependency specification includes recursive Depends, Imports and LinkingTo dependencies. RcppArmadillo 14.0.2-1 is pinned for source compilation of survey 4.4-2.
 
 An independent R installation has not yet been validated.
 

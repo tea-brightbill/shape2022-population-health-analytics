@@ -53,7 +53,7 @@ QA_COUNTS = {
 }
 
 R_INSTALL_ORDER = [
-    "DBI", "Rcpp", "lattice", "Matrix",
+    "DBI", "Rcpp", "RcppArmadillo", "lattice", "Matrix",
     "minqa", "mitools", "numDeriv",
     "survival", "survey"
 ]
@@ -144,7 +144,7 @@ def r_specification():
     }
 
     require(version == "4.3.3", "Accepted R runtime specification")
-    require(len(pins) == 16, "16 locked R packages")
+    require(len(pins) == 17, "17 locked R packages")
 
     require(
         set(pins) == BASE_R.union(R_INSTALL_ORDER),
@@ -300,7 +300,7 @@ for (p in names(expected)) {
     cat(p, actual, "PASS\\n")
 }
 
-cat("R dependency versions: 16/16 PASS\\n")
+cat("R dependency versions: 17/17 PASS\\n")
 """
 
     with tempfile.TemporaryDirectory(

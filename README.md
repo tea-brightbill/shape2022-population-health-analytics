@@ -56,7 +56,7 @@ See the reproducibility guide for environment setup and execution.
 | Aggregate artifacts per execution | 17 |
 | Pairwise artifact comparisons | 51/51 byte-identical |
 | Locked Python packages | 25 |
-| Recorded R package versions | 16 |
+| Recorded R runtime and build package versions | 17 |
 
 These results describe synthetic software validation, not
 empirical population health findings.
