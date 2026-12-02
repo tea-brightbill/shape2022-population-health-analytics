@@ -7,8 +7,8 @@
   "direct_packages": [
     "survey"
   ],
-  "fresh_r_installation_validated": false,
-  "notes": "Exact package inventory from the validated local R installation, including recursive runtime and LinkingTo compilation dependencies. The runtime_packages field also includes build dependencies. Fresh hosted installation remains subject to CI verification.",
+  "fresh_r_installation_validated": true,
+  "notes": "Exact recursive runtime and LinkingTo compilation dependency inventory. Independent hosted Windows R installation and pinned package restoration passed in GitHub Actions run 46860293721 on 2026-12-02. Linux and macOS restoration remain unverified.",
   "r_version": "4.3.3",
   "runtime_packages": {
     "DBI": "1.2.3",

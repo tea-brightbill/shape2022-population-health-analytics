@@ -162,11 +162,12 @@ a shared validated R installation.
 Byte-identical artifacts establish deterministic
 behavior under those tested conditions.
 
-The results do not yet establish:
+Subsequent GitHub-hosted Windows CI independently restored the specified Python and R environments and passed all regression tests, analytical QA and predictive benchmark checks. Fresh-clone validation also passed.
 
-- Independent rebuilding of the R installation.
+The results do not establish:
+
+- Byte-identical equivalence between local and hosted artifacts.
 - Cross-platform numerical or figure equivalence.
-- Hosted continuous integration.
 - Reproduction of the original restricted analysis
   from a public source distribution.
 - Equivalence under arbitrary dependency upgrades.

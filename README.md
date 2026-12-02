@@ -1,5 +1,8 @@
 # SHAPE 2022 Population Health Analytics
 
+[![Synthetic analytical CI](https://github.com/tea-brightbill/shape2022-population-health-analytics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tea-brightbill/shape2022-population-health-analytics/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Healthcare analytics | Health informatics | Biostatistics | Data science**
 
 An independent, end-to-end population health analytics portfolio
@@ -44,15 +47,20 @@ flowchart TD
 The standalone synthetic application executes the analytical
 workflow without requiring original SHAPE respondent records.
 
-See the reproducibility guide for environment setup and execution.
+See the [reproducibility guide](docs/REPRODUCIBILITY.md) for environment setup, execution and automated validation.
+
+The demonstration generates 2,000 artificial observations without requiring access to the original survey or private artifacts.
 
 ## Verified engineering results
 
-| Validation | Locally verified result |
+| Validation | Verified result |
 |---|---:|
 | Independent regression tests | 84/84 passed |
 | Analytical QA records per execution | 48/48 passed |
-| Independent application executions | 3 |
+| Original local reproducibility executions | 3 |
+| Independent GitHub-hosted Windows CI | PASS |
+| Independent fresh-clone validation | PASS |
+| Fresh-clone source fingerprints | 37/37 matched |
 | Aggregate artifacts per execution | 17 |
 | Pairwise artifact comparisons | 51/51 byte-identical |
 | Locked Python packages | 25 |
@@ -60,6 +68,18 @@ See the reproducibility guide for environment setup and execution.
 
 These results describe synthetic software validation, not
 empirical population health findings.
+
+**Hosted validation:** [Successful GitHub Actions run](https://github.com/tea-brightbill/shape2022-population-health-analytics/actions/runs/46860293721) (December 2, 2026).
+
+The hosted workflow restored all 25 Python and 17 R package versions, passed all 84 regression tests and 48 analytical QA checks, and verified all 17 registered artifacts and three predictive benchmark sets.
+
+## Synthetic analytical results
+
+![Synthetic held-out model performance comparison](docs/figures/synthetic_model_performance.png)
+
+Illustrative survey-weighted held-out performance on independently generated synthetic data. These are not empirical SHAPE findings.
+
+See [Analytical visual evidence](docs/VISUAL_EVIDENCE.md) for numerical results and threshold sensitivity.
 
 ## Documentation
 
@@ -84,6 +104,6 @@ County publication.
 
 ## Status
 
-Local release-review draft. Public distribution, licensing,
-source clearance and additional scientific evidence remain
-subject to separate approval.
+MIT-licensed standalone synthetic demonstration. Independent Windows hosted CI and fresh-clone validation have passed.
+
+The original research repository, respondent-level data, private empirical results and Power BI report files are excluded. Business intelligence capabilities are represented through documentation rather than a distributed Power BI report.

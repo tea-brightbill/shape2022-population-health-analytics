@@ -138,5 +138,4 @@ For interpretive boundaries, see
 For execution instructions, see
 [Reproducibility Guide](REPRODUCIBILITY.md).
 
-This documentation is a local portfolio candidate.
-Public distribution remains subject to release review.
+These figures are retained from the accepted local reproducibility executions. Subsequent hosted and fresh-clone validation passed artifact-integrity and predictive benchmark checks. Byte-identical equivalence between local and hosted figures has not been established.

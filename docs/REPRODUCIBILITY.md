@@ -29,8 +29,9 @@ before creating the virtual environment.
 
 ```powershell
 python --version
-python -m venv .venv-demo
-$Python = Join-Path (Get-Location).Path '.venv-demo/Scripts/python.exe'
+$Environment = Join-Path ([System.IO.Path]::GetTempPath()) ('shape-python-' + [guid]::NewGuid().ToString('N'))
+python -m venv $Environment
+$Python = Join-Path $Environment 'Scripts/python.exe'
 & $Python -m pip install -r 'requirements-demo-lock.txt'
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 & $Python -m pip check
@@ -53,7 +54,17 @@ specification before claiming environment equivalence.
 
 The dependency specification includes recursive Depends, Imports and LinkingTo dependencies. RcppArmadillo 14.0.2-1 is pinned for source compilation of survey 4.4-2.
 
-An independent R installation has not yet been validated.
+Independent R environment provisioning and exact dependency restoration passed on [GitHub-hosted Windows](https://github.com/tea-brightbill/shape2022-population-health-analytics/actions/runs/46860293721).
+
+For a fresh Windows R installation, install the matching Rtools 43 toolchain before restoring source packages. Prepare an isolated package library using PowerShell:
+
+```powershell
+$Library = Join-Path ([System.IO.Path]::GetTempPath()) ('shape-r-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $Library | Out-Null
+$env:R_LIBS_USER = $Library
+& $Python -B scripts/ci_validate.py --install-r --rscript $Rscript
+if ($LASTEXITCODE -ne 0) { throw 'R restoration failed.' }
+```
 
 ## Run the synthetic analytical pipeline
 
@@ -62,6 +73,17 @@ $Output = Join-Path ([System.IO.Path]::GetTempPath()) ('shape-synthetic-' + [gui
 & $Python -B -m demo --seed 2026 --n 2000 --test-fraction 0.25 --rscript $Rscript --output-dir $Output
 if ($LASTEXITCODE -ne 0) { throw 'Synthetic execution failed.' }
 ```
+
+## Automated regression and analytical validation
+
+Run the complete validation suite from the repository root:
+
+```powershell
+& $Python -B scripts/ci_validate.py --rscript $Rscript
+if ($LASTEXITCODE -ne 0) { throw 'CI validation failed.' }
+```
+
+Expected results: 25 Python package versions, 17 R package versions, 84 regression tests, 48 analytical QA records, 17 artifact fingerprints and three predictive benchmark sets.
 
 ## Expected outputs
 
@@ -84,8 +106,9 @@ The execution manifest records SHA-256 fingerprints for the
 Three executions across two Python environments shared the
 validated Windows R environment.
 
-Cross-platform reproduction and hosted continuous integration
-remain unverified.
+Subsequent GitHub-hosted Windows CI and fresh-clone validation both passed. The fresh-clone validation used a newly created Python environment and the existing validated local R installation. GitHub independently provisioned its R installation and packages.
+
+Byte-identical local-to-hosted artifact equivalence and Linux/macOS reproduction have not been established.
 
 ## Scientific limitations
 

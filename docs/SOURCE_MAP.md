@@ -1,7 +1,7 @@
 # Software Source Map
 
 Validated isolated synthetic software inventory.
-This is not an approved public release inventory.
+This inventory describes the core synthetic analytical software, rather than the complete repository file inventory.
 
 | Relative path | File type |
 |---|---|
@@ -50,4 +50,7 @@ Total validated source files: 23.
 
 Previously accepted independent regression tests: 84/84.
 
-Every source file remains subject to separate release review.
+The standalone software is distributed under the MIT License. Original research notebooks, data and private artifacts are excluded.
+
+Automated validation entry point: `scripts/ci_validate.py`.
+Hosted workflow: `.github/workflows/ci.yml`.
